@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Booking System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-bus"></i>
+                <span>BusBooker</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#routes">Routes</a></li>
+                <li><a href="#bookings">My Bookings</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Book Your Bus Journey</h1>
+                <p>Travel comfortably across the country with our reliable bus service</p>
+                <button class="cta-button" onclick="scrollToBooking()">Book Now</button>
+            </div>
+        </section>
+
+        <section id="booking" class="booking-section">
+            <div class="container">
+                <h2>Search & Book Buses</h2>
+                <div class="search-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="from">From</label>
+                            <input type="text" id="from" placeholder="Enter departure city" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="to">To</label>
+                            <input type="text" id="to" placeholder="Enter destination city" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date">Date of Journey</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="passengers">Number of Passengers</label>
+                            <select id="passengers" required>
+                                <option value="">Select</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="button" class="search-button" onclick="searchBuses()">
+                        <i class="fas fa-search"></i> Search Buses
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="results" class="results-section" style="display: none;">
+            <div class="container">
+                <h3>Available Buses</h3>
+                <div id="bus-results" class="bus-results"></div>
+            </div>
+        </section>
+
+        <section id="routes" class="routes-section">
+            <div class="container">
+                <h2>Popular Routes</h2>
+                <div class="routes-grid">
+                    <div class="route-card">
+                        <div class="route-info">
+                            <h3>New York → Boston</h3>
+                            <p>Daily departures</p>
+                            <span class="price">From $25</span>
+                        </div>
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <div class="route-card">
+                        <div class="route-info">
+                            <h3>Los Angeles → San Francisco</h3>
+                            <p>Multiple daily departures</p>
+                            <span class="price">From $35</span>
+                        </div>
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <div class="route-card">
+                        <div class="route-info">
+                            <h3>Chicago → Detroit</h3>
+                            <p>Every 2 hours</p>
+                            <span class="price">From $20</span>
+                        </div>
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <div class="route-card">
+                        <div class="route-info">
+                            <h3>Miami → Orlando</h3>
+                            <p>Hourly service</p>
+                            <span class="price">From $15</span>
+                        </div>
+                        <i class="fas fa-route"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="features-section">
+            <div class="container">
+                <h2>Why Choose Us</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>Punctual Service</h3>
+                        <p>We value your time and ensure timely departures</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Safe Travel</h3>
+                        <p>Your safety is our top priority</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-wifi"></i>
+                        <h3>Free WiFi</h3>
+                        <p>Stay connected throughout your journey</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-dollar-sign"></i>
+                        <h3>Best Prices</h3>
+                        <p>Competitive rates and special discounts</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Book Your Seat</h2>
+            <div id="modal-bus-details"></div>
+            <div class="passenger-form">
+                <h3>Passenger Details</h3>
+                <div id="passenger-inputs"></div>
+                <button type="button" class="book-button" onclick="confirmBooking()">Confirm Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>BusBooker</h3>
+                    <p>Your trusted partner for comfortable bus travel across the country.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#routes">Routes</a></li>
+                        <li><a href="#bookings">Bookings</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> info@busbooker.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Travel St, City, State</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 BusBooker. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html> 
